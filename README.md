@@ -1,17 +1,29 @@
 # DrinkGame
 
-I you to build a WebApp (static) cards game (from png images).
+A static WebApp card game built from PNG images, deployable to GitHub Pages.
 
-1. **Initial Setup**: The initial screen setup allows to input the name of the players (max. 4).
-2. **Game Setup**: 
-    - **Top bar**: shows player names and respective points counter. An indicator highlights the player that own the current card in display (if any -- show the first player otherwise).
-    - At the **center**, the last retrieved card is displayed.
-    - At the **bottom**, are 2 stacks: (1) discard, at the left, and (2) remainder, at the right.
-3. **Play**:
-    1. When a card is taken from the remainders (by clicking on the *remainders stack*), it is placed into the center and the player that owns that card is highlighted.
-    2. The card that was previously in display goes into the *discards stack*.
-    3. The user can click on the *discards stack* to undo 1 round: the card in display goes back to the remainder, the previous player is highlighted, and the card that was last added to the *discards pile* is put into display.
+## How to Play
 
-## Deployment Strategy
+1. **Setup**: Enter 1–4 player names and tap **Start Game**.
+2. **Draw**: Tap the **Remainder** stack (right) to flip the top card into the center. The player who owns that card is highlighted in the top bar.
+3. **Undo**: Tap the **Discard** stack (left) to undo the last draw — the current card returns to the top of the remainder and the previous card is restored.
+4. **Points**: Use the **−** and **+** buttons next to each player's name to track their score.
 
-Consider that the project should be deployed to github pages
+Cards are assigned to players in round-robin order (1st draw → Player 1, 2nd → Player 2, …).
+
+## Project Structure
+
+```
+index.html      — setup screen and game screen
+style.css       — dark theme, mobile-friendly layout
+game.js         — game logic (shuffle, draw, undo, points)
+resources/      — 63 card images (Prancheta X-Y.png)
+```
+
+## Deployment
+
+The app is fully static. To deploy to GitHub Pages:
+
+1. Push to the `main` branch.
+2. In the repository settings, enable GitHub Pages with source set to the root of `main`.
+3. The game will be live at `https://<username>.github.io/<repo>/`.

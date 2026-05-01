@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrinkGame</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="setup-screen" class="screen">
+    <h1>DrinkGame</h1>
+    <div id="player-inputs">
+      <div class="player-input">
+        <label>Player 1</label>
+        <input type="text" placeholder="Name" maxlength="20" autocomplete="off">
+      </div>
+      <div class="player-input">
+        <label>Player 2</label>
+        <input type="text" placeholder="Name (optional)" maxlength="20" autocomplete="off">
+      </div>
+      <div class="player-input">
+        <label>Player 3</label>
+        <input type="text" placeholder="Name (optional)" maxlength="20" autocomplete="off">
+      </div>
+      <div class="player-input">
+        <label>Player 4</label>
+        <input type="text" placeholder="Name (optional)" maxlength="20" autocomplete="off">
+      </div>
+    </div>
+    <p id="setup-error" class="error hidden">Enter at least one player name.</p>
+    <button id="start-btn">Start Game</button>
+  </div>
+
+  <div id="game-screen" class="screen hidden">
+    <div id="top-bar"></div>
+    <div id="card-area">
+      <div id="current-card">
+        <span class="card-prompt">Tap the deck to draw a card</span>
+      </div>
+    </div>
+    <div id="bottom-bar">
+      <div id="discard-stack" class="stack">
+        <div class="stack-face" id="discard-face">
+          <span class="stack-empty-label">Empty</span>
+        </div>
+        <div class="stack-label">Discard</div>
+      </div>
+      <div id="remainder-stack" class="stack">
+        <div class="stack-face remainder-face">
+          <span class="stack-count" id="remainder-count">63</span>
+        </div>
+        <div class="stack-label">Remainder</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
