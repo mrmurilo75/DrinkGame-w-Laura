@@ -1,4 +1,40 @@
 const CARD_GROUPS = [[1,5],[2,21],[3,3],[4,5],[5,15],[6,14]];
+const MAX_PLAYERS = 10;
+
+let playerCount = 2;
+
+function renderPlayerInputs(values = []) {
+  const container = document.getElementById('player-inputs');
+  container.innerHTML = Array.from({ length: playerCount }, (_, i) => `
+    <div class="player-input">
+      <label>Player ${i + 1}</label>
+      <input type="text" placeholder="${i === 0 ? 'Name' : 'Name (optional)'}" maxlength="20" autocomplete="off">
+      ${playerCount > 1
+        ? `<button type="button" class="remove-player-btn" onclick="removePlayer(${i})">×</button>`
+        : ''}
+    </div>
+  `).join('');
+  container.querySelectorAll('input').forEach((input, i) => {
+    if (values[i]) input.value = values[i];
+  });
+  document.getElementById('add-player-btn').disabled = playerCount >= MAX_PLAYERS;
+}
+
+function addPlayer() {
+  if (playerCount >= MAX_PLAYERS) return;
+  const values = [...document.querySelectorAll('#player-inputs input')].map(el => el.value);
+  playerCount++;
+  renderPlayerInputs(values);
+  document.querySelectorAll('#player-inputs input')[playerCount - 1].focus();
+}
+
+function removePlayer(index) {
+  if (playerCount <= 1) return;
+  const values = [...document.querySelectorAll('#player-inputs input')].map(el => el.value);
+  values.splice(index, 1);
+  playerCount--;
+  renderPlayerInputs(values);
+}
 
 function buildDeck() {
   const cards = [];
@@ -124,6 +160,18 @@ function renderGame() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  renderPlayerInputs();
+
+  document.getElementById('add-player-btn').addEventListener('click', addPlayer);
+
+  document.getElementById('player-inputs').addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.target.tagName !== 'INPUT') return;
+    const inputs = [...document.querySelectorAll('#player-inputs input')];
+    const idx = inputs.indexOf(e.target);
+    if (idx < inputs.length - 1) inputs[idx + 1].focus();
+    else document.getElementById('start-btn').click();
+  });
+
   document.getElementById('start-btn').addEventListener('click', () => {
     const inputs = document.querySelectorAll('#player-inputs input');
     const names = [...inputs].map(el => el.value.trim()).filter(Boolean);
@@ -133,14 +181,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.getElementById('setup-error').classList.add('hidden');
     startGame(names);
-  });
-
-  document.querySelectorAll('#player-inputs input').forEach((input, i, arr) => {
-    input.addEventListener('keydown', e => {
-      if (e.key !== 'Enter') return;
-      if (i < arr.length - 1) arr[i + 1].focus();
-      else document.getElementById('start-btn').click();
-    });
   });
 
   document.getElementById('remainder-stack').addEventListener('click', drawCard);
